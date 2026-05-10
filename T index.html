@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Traveloop</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      color: #222;
+    }
+
+    header {
+      background: #5b2be0;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 20px auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      margin-bottom: 15px;
+      color: #5b2be0;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      background: #5b2be0;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      margin-top: 15px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #4720ba;
+    }
+
+    .trip-card {
+      border: 1px solid #ddd;
+      padding: 15px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .city-tag {
+      display: inline-block;
+      background: #ece6ff;
+      color: #5b2be0;
+      padding: 6px 12px;
+      border-radius: 20px;
+      margin: 5px;
+    }
+
+    .budget {
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+      margin-top: 10px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Traveloop ✈️</h1>
+    <p>Personalized Travel Planning Made Easy</p>
+  </header>
+
+  <div class="container">
+
+    <div class="card">
+      <h2>Create Your Trip</h2>
+
+      <input type="text" id="tripName" placeholder="Trip Name" />
+
+      <input type="date" id="startDate" />
+
+      <input type="date" id="endDate" />
+
+      <textarea id="tripDesc" placeholder="Trip Description"></textarea>
+
+      <button onclick="createTrip()">Create Trip</button>
+    </div>
+
+    <div class="card">
+      <h2>Add Cities</h2>
+
+      <input type="text" id="cityName" placeholder="Enter City" />
+
+      <select id="cityCost">
+        <option value="2000">Budget City - ₹2000</option>
+        <option value="5000">Medium City - ₹5000</option>
+        <option value="10000">Luxury City - ₹10000</option>
+      </select>
+
+      <button onclick="addCity()">Add City</button>
+
+      <div id="cityList"></div>
+    </div>
+
+    <div class="card">
+      <h2>Trip Budget</h2>
+      <div class="budget" id="budgetAmount">₹0</div>
+    </div>
+
+    <div class="card">
+      <h2>Trip Itinerary</h2>
+      <div id="itinerary"></div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>Traveloop Hackathon Project 🚀</p>
+  </footer>
+
+  <script>
+    let totalBudget = 0;
+    let cities = [];
+
+    function createTrip() {
+      const tripName = document.getElementById('tripName').value;
+      const startDate = document.getElementById('startDate').value;
+      const endDate = document.getElementById('endDate').value;
+      const tripDesc = document.getElementById('tripDesc').value;
+
+      if (!tripName || !startDate || !endDate) {
+        alert('Please fill all trip details');
+        return;
+      }
+
+      const itinerary = document.getElementById('itinerary');
+
+      itinerary.innerHTML = `
+        <div class="trip-card">
+          <h3>${tripName}</h3>
+          <p><strong>Start:</strong> ${startDate}</p>
+          <p><strong>End:</strong> ${endDate}</p>
+          <p>${tripDesc}</p>
+        </div>
+      `;
+
+      alert('Trip Created Successfully');
+    }
+
+    function addCity() {
+      const cityName = document.getElementById('cityName').value;
+      const cityCost = parseInt(document.getElementById('cityCost').value);
+
+      if (!cityName) {
+        alert('Enter city name');
+        return;
+      }
+
+      cities.push(cityName);
+
+      totalBudget += cityCost;
+
+      document.getElementById('budgetAmount').innerText = '₹' + totalBudget;
+
+      const cityList = document.getElementById('cityList');
+
+      const cityTag = document.createElement('span');
+      cityTag.className = 'city-tag';
+      cityTag.innerText = cityName;
+
+      cityList.appendChild(cityTag);
+
+      updateItinerary();
+
+      document.getElementById('cityName').value = '';
+    }
+
+    function updateItinerary() {
+      const itinerary = document.getElementById('itinerary');
+
+      let cityHTML = '';
+
+      cities.forEach((city, index) => {
+        cityHTML += `
+          <div class="trip-card">
+            <h3>Stop ${index + 1}: ${city}</h3>
+            <p>Activities: Sightseeing, Food Tour, Shopping</p>
+          </div>
+        `;
+      });
+
+      itinerary.innerHTML += cityHTML;
+    }
+  </script>
+
+</body>
+</html>
